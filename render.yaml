@@ -1,0 +1,39 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: smart-campus-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: PORT
+        value: 5000
+
+  # Frontend Static Site
+  - type: static
+    name: smart-campus-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: smart-campus-backend
+          type: web
+          property: url
+        # Note: We append /api in the code usually, 
+        # but let's make sure it matches the index.js logic.
+        # In src/api/index.js: baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+        # So VITE_API_URL should be the base URL including /api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
