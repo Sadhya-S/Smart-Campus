@@ -2,7 +2,10 @@ import { useState, useEffect } from 'react';
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { HiOutlineUsers, HiOutlineUserGroup, HiOutlineCalendar, HiOutlineInbox, HiOutlineTrendingUp, HiOutlineChartBar } from 'react-icons/hi';
 
-const ANALYTICS_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api') + '/analytics';
+const ANALYTICS_URL = (() => {
+  const url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  return (url.endsWith('/api') ? url : `${url}/api`) + '/analytics';
+})();
 const token = () => localStorage.getItem('token');
 
 const Analytics = () => {

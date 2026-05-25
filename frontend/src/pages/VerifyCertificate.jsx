@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { HiOutlineBadgeCheck, HiOutlineXCircle, HiOutlineSearch, HiOutlineCalendar, HiOutlineUser, HiOutlineTag } from 'react-icons/hi';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api');
+const API = (() => {
+  const url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  return url.endsWith('/api') ? url : `${url}/api`;
+})();
 
 const VerifyCertificate = () => {
   const [code, setCode] = useState('');

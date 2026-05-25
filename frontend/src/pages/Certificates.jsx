@@ -2,7 +2,10 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HiOutlineDownload, HiOutlineBadgeCheck, HiOutlineQrcode, HiOutlineCalendar } from 'react-icons/hi';
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api');
+const API = (() => {
+  const url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  return url.endsWith('/api') ? url : `${url}/api`;
+})();
 const token = () => localStorage.getItem('token');
 
 const generateCertificatePDF = (cert) => {

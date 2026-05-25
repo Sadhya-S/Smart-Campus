@@ -4,7 +4,10 @@ import { HiOutlineHeart, HiHeart, HiOutlineChatAlt, HiOutlineShare, HiOutlineDot
 import { toast } from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api');
+const API = (() => {
+  const url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+  return url.endsWith('/api') ? url : `${url}/api`;
+})();
 
 const Feed = () => {
   const { user } = useAuth();
